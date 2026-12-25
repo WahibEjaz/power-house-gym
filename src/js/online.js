@@ -1,7 +1,7 @@
 // Members in Firebase. Loaded only when somebody uses an account.
 import { initializeApp } from 'firebase/app'
 import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut } from 'firebase/auth'
-import { connectDatabaseEmulator, getDatabase, onValue, orderByKey, query, ref, startAt, update } from 'firebase/database'
+import { connectDatabaseEmulator, forceWebSockets, getDatabase, onValue, orderByKey, query, ref, startAt, update } from 'firebase/database'
 import { DATABASE } from './address.js'
 
 // These values are public by design. The rules in database.rules.json protect the data.
@@ -13,6 +13,8 @@ const app = initializeApp({
   databaseURL: DATABASE,
 })
 const auth = getAuth(app)
+// WebSockets only. The other way in loads scripts from outside, and the Content-Security-Policy refuses those.
+forceWebSockets()
 const db = getDatabase(app)
 if (process.env.EMULATOR) {
   connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true })
