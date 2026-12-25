@@ -1,8 +1,15 @@
-// Everything the gym offers. The pages and the scripts in the browser both read this file.
+// What the site says before the owner has filled it in. Everything here can be changed on the Front desk page,
+// and what the owner saves there is used instead. See `fill` at the end.
 
-export const HOURS = 'Every day, 6 in the morning to 11 at night'
+const DETAILS = {
+  name: 'Power House',
+  intro: 'Weights, boxing, yoga, and coaches who show you how. Open every day from 6 in the morning.',
+  hours: 'Every day, 6 in the morning to 11 at night',
+  note: 'The upper floor is for women only from Monday to Saturday, 10 to 1 and 4 to 6.',
+  phone: '', email: '', address: '', map: '',
+}
 
-export const SERVICES = [
+const SERVICES = [
   {
     id: 'strength', name: 'Weight room', image: 'strength',
     line: 'Racks, bars and plates. Someone is always there to spot you.',
@@ -53,21 +60,24 @@ export const SERVICES = [
   },
 ]
 
-export const COACHES = { Rashid: 'Strength', Adeel: 'Boxing and conditioning', Mehreen: 'Yoga and mobility', Sadia: 'Strength, women only' }
+const COACHES = [
+  { id: 'rashid', name: 'Rashid', does: 'Strength' }, { id: 'adeel', name: 'Adeel', does: 'Boxing and conditioning' },
+  { id: 'mehreen', name: 'Mehreen', does: 'Yoga and mobility' }, { id: 'sadia', name: 'Sadia', does: 'Strength, women only' },
+]
 
-// weeks is how long the membership lasts, for the price of one visit
-export const PLANS = [
-  { id: 'day', name: 'Day pass', price: 500, weeks: 0, days: 1, plate: 5, text: 'Try the gym for one day.', perks: ['Everything for one day', 'One class if there is a free place'] },
-  { id: 'month', name: 'One month', price: 4500, weeks: 4.35, days: 30, plate: 10, text: 'Stay as long as you like. No contract.', perks: ['All classes', 'A first plan from a coach', 'Pause it once for up to 7 days'] },
-  { id: 'quarter', name: 'Three months', price: 12000, weeks: 13, days: 91, plate: 15, text: 'Long enough to see a difference.', perks: ['All classes', 'A new plan every month', 'Two personal training sessions', 'Pause it for up to 14 days'] },
-  { id: 'year', name: 'One year', price: 40000, weeks: 52, days: 365, plate: 25, text: 'For people who have stopped looking.', perks: ['All classes', 'A new plan every month', 'One personal training session a month', 'Bring a friend on Fridays', 'Pause it for up to 45 days'] },
+// plate is the picture of the plan: 5 white, 10 green, 15 yellow, 25 red
+const PLANS = [
+  { id: 'day', name: 'Day pass', price: 500, days: 1, plate: 5, text: 'Try the gym for one day.', perks: ['Everything for one day', 'One class if there is a free place'] },
+  { id: 'month', name: 'One month', price: 4500, days: 30, plate: 10, text: 'Stay as long as you like. No contract.', perks: ['All classes', 'A first plan from a coach', 'Pause it once for up to 7 days'] },
+  { id: 'quarter', name: 'Three months', price: 12000, days: 91, plate: 15, text: 'Long enough to see a difference.', perks: ['All classes', 'A new plan every month', 'Two personal training sessions', 'Pause it for up to 14 days'] },
+  { id: 'year', name: 'One year', price: 40000, days: 365, plate: 25, text: 'For people who have stopped looking.', perks: ['All classes', 'A new plan every month', 'One personal training session a month', 'Bring a friend on Fridays', 'Pause it for up to 45 days'] },
 ]
 export const rupees = number => `Rs ${Math.round(number).toLocaleString('en-US')}`
-export const perVisit = (plan, visits) => (plan.weeks ? plan.price / (plan.weeks * visits) : plan.price)
+export const perVisit = (plan, visits) => (plan.days > 6 ? plan.price / ((plan.days / 7) * visits) : plan.price)
 
 // day: 1 is Monday, 7 is Sunday
 const daily = (days, time, minutes, service, name, coach, places) => days.map(day => ({ id: `${service}-${day}-${time.replace(':', '')}`, day, time, minutes, service, name, coach, places }))
-export const CLASSES = [
+const CLASSES = [
   ...daily([1, 3, 5], '07:00', 60, 'yoga', 'Morning yoga', 'Mehreen', 14),
   ...daily([2, 4, 6], '07:00', 45, 'conditioning', 'Early circuit', 'Adeel', 16),
   ...daily([1, 2, 3, 4, 5, 6], '11:00', 60, 'women', 'Strength for women', 'Sadia', 12),
@@ -80,14 +90,34 @@ export const CLASSES = [
   ...daily([6], '17:00', 90, 'strength', 'Open bar: test your best lifts', 'Rashid', 10),
   ...daily([7], '10:00', 75, 'yoga', 'Long yoga', 'Mehreen', 14),
   ...daily([7], '18:00', 45, 'conditioning', 'Sunday circuit', 'Adeel', 16),
-].sort((a, b) => a.day - b.day || a.time.localeCompare(b.time))
+]
 
 export const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-export const QUESTIONS = [
+const QUESTIONS = [
   ['I have never been to a gym. Is that a problem?', 'No. Tell us at the desk and a coach goes around with you. The classes "Learn to squat and deadlift" and "Boxing for beginners" start from zero.'],
   ['How do I pay?', 'At the desk, on your first visit. The website only reserves your membership, and it never asks for a card.'],
   ['Can I stop early?', 'The month ends by itself. For three months and a year you can pause, but the money is not paid back unless a doctor tells you to stop.'],
   ['Do I have to book classes?', 'Yes, because the places are limited. You can cancel until the class starts.'],
   ['Can my parents train here?', 'Yes. The hours from 6 to 10 in the morning are the quietest. After 50, or after a long break, talk to a doctor before you start.'],
 ]
+
+// The database cannot keep an empty list, so an empty one is kept as { none: true }
+const list = (saved, start) => (saved ? Object.entries(saved).filter(([id]) => id !== 'none').map(([id, item]) => ({ id, ...item })) : start)
+
+// The start content with what the owner saved in its place
+export function fill(saved) {
+  return {
+    ready: Boolean(saved?.details), // false until the owner has written down who and where the gym is
+    details: { ...DETAILS, ...saved?.details },
+    services: SERVICES.map(service => ({ ...service, ...saved?.services?.[service.id] })),
+    coaches: list(saved?.coaches, COACHES),
+    plans: PLANS.map(plan => ({ ...plan, ...saved?.plans?.[plan.id] })),
+    classes: list(saved?.classes, CLASSES).sort((a, b) => a.day - b.day || a.time.localeCompare(b.time)),
+    questions: saved?.questions ? list(saved.questions).map(({ question, answer }) => ({ question, answer })) : QUESTIONS.map(([question, answer]) => ({ question, answer })),
+  }
+}
+
+// Lists the way the database keeps them
+export const byId = items => (items.length ? Object.fromEntries(items.map(({ id, ...item }) => [id, item])) : { none: true })
+export const safe = text => String(text ?? '').replace(/[&<>"']/g, sign => `&#${sign.charCodeAt()};`)

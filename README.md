@@ -1,44 +1,56 @@
 # Power House Gym
 
-A website for a gym in Lahore: services, a class timetable, memberships and a member area where you book classes and keep your lifts. The gym, its coaches and its prices are invented.
+The website and the front desk of a gym in one. Members reserve a membership, book classes and keep their lifts. The team takes payments, sees who comes to which class, and changes everything on the website without touching the code.
 
 **Live:** https://power-house-gym-wahib.vercel.app
 
-Open the member area with the sample member, or create an account.
+The login page has a demo account for a member and for an owner. It is saved in your own browser and never touches the real gym.
 
 ## What it does
 
-- **Timetable.** Shows the next seven days. Members book a place and can cancel until the class starts. A class has 8 to 16 places, and two people can never get the same one.
-- **Memberships.** Every plan is a loaded barbell. Move the slider to how often you come, and each plan shows what one visit costs.
-- **Member area.** Your plan, your bookings and your lifts, with an estimate of the most you can lift once.
-- **What goes on the bar?** Type a weight and see which plates go on each side.
+**For members**
+- Choose a membership and reserve it. The time starts when the desk has taken the payment.
+- Book classes for the next seven days and cancel until they start. A class never has more people than places.
+- Keep a list of lifts, see payments, change details, or leave and delete everything.
 
-Nobody pays online. A plan is reserved on the site and paid at the desk.
+**For the team, on the Front desk page**
+- **Today:** who has to pay, whose membership ends this week, and who is in every class.
+- **Members:** search, add someone who walks in, take a payment, add days for a pause.
+- **Payments:** every payment by month and by way of paying, and a download for Excel.
+- **Timetable, Website and Team** are for the owner: classes, prices, coaches, services, opening hours, and who works at the desk.
 
-## How it is made
+Nobody pays online. The site keeps a record of what was paid at the desk.
 
-Plain HTML, CSS and JavaScript. `build.mjs` turns the content into finished pages, so they show up without waiting for scripts. Accounts and bookings are in Firebase, and `database.rules.json` decides who may read and write what.
+## Set it up for a real gym
 
-The pictures are 3D models made with code in Blender. The scripts are in `3d/`.
+You need Node 22 or newer, and a free Firebase project.
 
-## Run it
-
-You need Node 22 or newer.
+1. In Firebase, turn on login with email and password, and create a Realtime Database.
+2. Put your config in `src/js/online.js` and the database address in `src/js/address.js`.
+3. Publish `database.rules.json` as the database rules.
+4. Create an account on the site and open `/desk/`. It shows your account id. In the database, add `gym / staff / <your id>` with `name` and `role: "owner"`. From then on you add people on the Team page.
+5. Fill in the Website page. Until then the footer says that the prices are examples.
+6. In `src/config.js`, change `DEMO` to `false`. The demo account is gone.
 
 ```bash
 npm install
 npm run dev
 ```
 
-To use your own Firebase project, turn on Email/Password login, create a Realtime Database, put your config in `src/js/online.js` and publish `database.rules.json`.
+## How it is made
+
+Plain HTML, CSS and JavaScript. `build.mjs` writes finished pages, so they show up before any script loads. When the owner changes something, the browser gets the new text and shows it at once, and the next build has it too.
 
 ```
 build.mjs       makes the pages
 src/
-  data.js       services, classes, coaches, plans
-  pages.mjs     the HTML of every page
-  style.css
-  js/           timetable, memberships, accounts, bookings
-3d/             the Blender scenes
-public/         pictures and the font
+  config.js     the demo switch
+  content.js    what the site says before the owner has filled it in
+  views.js      the inside of every page
+  js/desk.js    the front desk
+  js/website.js where the owner changes the website
+  js/account.js the member area
+3d/             the pictures, made with code in Blender
 ```
+
+The rules in `database.rules.json` check every change again. A member cannot give himself time, take two places in a class, or read about other members. The desk cannot remove payments, and only the owner can change the site.

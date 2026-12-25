@@ -8,8 +8,9 @@ export function load(total, bar) {
   return { plates, rest: Math.round(side * 200) / 100 }
 }
 
-const form = document.querySelector('[data-calc]')
-if (form) {
+export function start() {
+  const form = document.querySelector('[data-calc]')
+  if (!form) return
   const draw = () => {
     const total = Number(form.weight.value)
     const bar = Number(form.bar.value)

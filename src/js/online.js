@@ -2,6 +2,7 @@
 import { initializeApp } from 'firebase/app'
 import { connectAuthEmulator, createUserWithEmailAndPassword, getAuth, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { connectDatabaseEmulator, getDatabase, onValue, orderByKey, query, ref, startAt, update } from 'firebase/database'
+import { DATABASE } from './address.js'
 
 // These values are public by design. The rules in database.rules.json protect the data.
 const app = initializeApp({
@@ -9,7 +10,7 @@ const app = initializeApp({
   authDomain: 'codealpha-taskmanager.firebaseapp.com',
   projectId: 'codealpha-taskmanager',
   appId: '1:189100281013:web:40d7ea8a414e7cb69c82fc',
-  databaseURL: 'https://codealpha-taskmanager-default-rtdb.firebaseio.com',
+  databaseURL: DATABASE,
 })
 const auth = getAuth(app)
 const db = getDatabase(app)
@@ -39,4 +40,4 @@ const MESSAGES = {
   'auth/too-many-requests': 'Too many tries. Wait a few minutes, then try again.',
   'auth/network-request-failed': 'There is no connection. Check your internet and try again.',
 }
-export const explain = error => MESSAGES[error?.code] ?? (/permission/i.test(`${error?.code}${error?.message}`) ? 'That did not work. Someone may have taken the last place.' : 'Something went wrong. Try again in a moment.')
+export const explain = error => MESSAGES[error?.code] ?? (/permission/i.test(`${error?.code}${error?.message}`) ? 'This account is not allowed to do that.' : 'Something went wrong. Try again in a moment.')
