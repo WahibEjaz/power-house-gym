@@ -234,6 +234,7 @@ details p { margin-top: 10px; color: var(--soft); max-width: 64ch; }
 
 /* ---- Member area ---- */
 .account { padding-block: 32px 80px; min-height: 60dvh; }
+.stack.narrow { max-width: 520px; }
 .gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 72px; align-items: center; }
 .gate h1 { font-size: clamp(2rem, 1.2rem + 3vw, 3.2rem); }
 .gate form, .stack { display: grid; gap: 18px; min-width: 0; grid-template-columns: minmax(0, 1fr); }

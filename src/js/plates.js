@@ -15,10 +15,12 @@ export function start() {
     const total = Number(form.weight.value)
     const bar = Number(form.bar.value)
     const { plates, rest } = load(total, bar)
-    form.querySelector('[data-loaded]').innerHTML = '<i class="collar"></i>' + plates.map(kilos => {
+    const drawing = form.querySelector('[data-loaded]')
+    drawing.innerHTML = '<i class="collar"></i>' + plates.map(kilos => `<i class="k${kilos >= 5 ? kilos : 's'}">${kilos >= 5 ? kilos : ''}</i>`).join('')
+    plates.forEach((kilos, i) => {
       const [, wide, high] = PLATES.find(([found]) => found === kilos)
-      return `<i class="k${kilos >= 5 ? kilos : 's'}" style="width:${wide}px;height:${high}px">${kilos >= 5 ? kilos : ''}</i>`
-    }).join('')
+      Object.assign(drawing.children[i + 1].style, { width: `${wide}px`, height: `${high}px` })
+    })
     const count = [...new Set(plates)].map(kilos => { const many = plates.filter(found => found === kilos).length; return `${many > 1 ? `${many} x ` : ''}${kilos} kg` })
     const answer = form.querySelector('[data-answer]')
     if (!form.weight.value || !form.weight.checkValidity()) answer.textContent = 'Type a weight between 0 and 400 kg, in steps of half a kilo.'
