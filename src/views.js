@@ -133,7 +133,7 @@ export function footer({ ready, details, coaches }, links) {
       <p class="brand"><i aria-hidden="true"></i>${safe(details.name)}</p>
       <address>${address ? `<span>${/^https:/.test(map) ? `<a href="${safe(map)}">${lines(address)}</a>` : lines(address)}</span>` : ''}${phone ? `<a href="tel:${safe(phone.replace(/[^\d+]/g, ''))}">${safe(phone)}</a>` : ''}${email ? `<a href="mailto:${safe(email)}">${safe(email)}</a>` : ''}<span>${safe(hours)}</span></address>
       <nav aria-label="Footer">${links}</nav>
-      <p class="small">${ready ? '' : `We open soon. ${coaches.length ? 'The coaches and prices' : 'The prices'} you see here are examples until then. `}Website by <a href="https://wahibejaz.vercel.app">Wahib Ejaz</a></p>
+      <p class="small">${ready ? '' : `We open soon. ${coaches.length ? 'The coaches and prices' : 'The prices'} you see here are examples until then. `}Website by <a href="https://wahib-ejaz-portfolio.vercel.app">Wahib Ejaz</a></p>
     </div>`
 }
 
